@@ -402,6 +402,22 @@ export default function Page() {
     window.scrollTo(0, 0);
   };
 
+  /* Everything below reads the current date (ds, dueLabel, week) and the saved
+     data from localStorage. Wait until we're in the browser so the build-time
+     prerender never touches Date.now(). */
+  if (!ready) {
+    return (
+      <div className="pn" aria-busy="true">
+        <style>{STYLES}</style>
+        <div className="pn-strip">
+          <span>Issue No. 01</span>
+          <span>The Student Planner of Record</span>
+          <span>Est. Today</span>
+        </div>
+      </div>
+    );
+  }
+
   /* derived */
   const open = d.tasks.filter((t) => !t.done);
   const doneToday = d.days[ds(0)] ?? 0;
